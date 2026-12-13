@@ -1,0 +1,12 @@
+services:
+  pipeline:
+    build: .
+    ports:
+      - "127.0.0.1:8000:8000"     # reachable only from your own computer
+    environment:
+      SCHEDULE_MINUTES: "60"
+    volumes:
+      - pipeline-data:/srv/data   # the database survives restarts
+    restart: unless-stopped
+volumes:
+  pipeline-data:
